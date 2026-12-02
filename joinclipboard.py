@@ -1,14 +1,6 @@
 #! /usr/bin/env python3
 
-""" titlecaseclipboard.py
-Usage:
-    - First way:  titlecaseclipboard.py this is the sentence
-        Writes to standard output: This Is the Sentence
-    - Second way: titlecaseclipboard.py
-        Takes the text in the clipboard (if any), converts it to
-        smart title case, copies it back to the clipboard,
-        and writes it to standard output.
-"""
+""" joinclipboard.py """
 
 import sys
 import pyperclip
@@ -32,10 +24,10 @@ def main():
     else:
         inputtext = ' '.join(argv)
         inputtext = inputtext.strip()
-
-    outputtext = titlecase(inputtext.casefold())
-    outputtext = re.sub(r'\n', ' ', outputtext)
-    outputtext = re.sub(r' {2,}', ' ', outputtext)
+        
+    outputtext = re.sub(r"\s+", " ", inputtext)
+    outputtext = re.sub(r" +", " ", outputtext)
+    outputtext = outputtext.strip()
 
     if clipboard:
         pyperclip.copy(outputtext)
@@ -43,6 +35,6 @@ def main():
     print(outputtext, file=sys.stdout)
 
 
-# -----------------------------------------------------------------
+# ------------------------------------------------------------
 if __name__ == '__main__':
     main()
